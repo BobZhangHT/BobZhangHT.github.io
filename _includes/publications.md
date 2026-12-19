@@ -1,7 +1,7 @@
 ## Publications
 
 Note: * denotes the corresponding author, and # means that authors are contributed equally.
-1. Mo, X., Ye, H., Qu, Y., **Zhang, H.\*** (2026). A Bayesian change-point mixed model for changing congruency effects in flanker tasks. *PLoS One*, 21(12), e0364633. [[link]](https://doi.org/10.1371/journal.pone.0364633) [[codes]](https://github.com/BobZhangHT/CG-RJMCMC)
+1. Mo, X., Ye, H., Qu, Y., **Zhang, H.\*** (2026). A Bayesian change-point mixed model for changing congruency effects in flanker tasks. *PLoS One*, 21(12), e0364633. [[link]](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0364633) [[codes]](https://github.com/BobZhangHT/CG-RJMCMC)
 2. **Zhang, H.**, Lee, C. Y., Qu, Y.* (2026). A Bayesian estimator of the real-time case fatality rate in emerging pandemic to inform public health policy-making. *BMC Infectious Diseases*, 26(1), 824. [[link]](https://link.springer.com/article/10.1186/s12879-026-13088-x) [[codes]](https://github.com/BobZhangHT/BrtaCFR)
 3. **Zhang, H.**#, Qu, Y#, Wong, K. Y., Lee, C. Y.* (2026). Bayesian analysis of Cox-type regression model with partly linear covariate effects via reversible jump Markov chain Monte Carlo. *Statistics and Computing*, 36(2), 67. [[link]](https://link.springer.com/article/10.1007/s11222-025-10818-0) [[codes]](https://github.com/BobZhangHT/RJMCMC_NonLinear)
 4. **Zhang, H.**, Yin, G.* , & Rubin, D. B. (2024). PCA rerandomization.  *Canadian Journal of Statistics*, 52(1), 5-25. [[link]](https://onlinelibrary.wiley.com/doi/full/10.1002/cjs.11765) [[codes]](https://github.com/BobZhangHT/PCAReR)
