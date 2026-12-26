@@ -4,21 +4,28 @@ layout: homepage
 
 ## About Me
 
-Hello, I'm **Hengtao Zhang (张恒韬)**, a lecturer at the [School of Computer Science and Engineering, Guangdong Ocean University (GDOU)](https://www.gdou.edu.cn/compsci/). My academic journey in statistics has taken me through rigorous training and exploration: I earned my PhD in Statistics in 2022 from the [Department of Statistics and Actuarial Science](https://saasweb.hku.hk/index.php) at the University of Hong Kong, where I was fortunate to be supervised by [Dr. Aijun Zhang](https://statsoft.org/) and [Prof. Guosheng Yin](https://saasresearch.hku.hk/~gyin/). Prior to that, I completed my bachelor's degree in Statistics at [Wuhan University](https://www.whu.edu.cn) in 2018.
+I am a Lecturer in the [School of Computer Science and Engineering](https://www.gdou.edu.cn/compsci/) at Guangdong Ocean University (GDOU). My research focuses on statistical methodology and its applications to clinical trials and public health, including rerandomization, Bayesian historical borrowing, reversible jump MCMC, and real-time epidemic fatality estimation.
 
-With a foundational background in statistics and ongoing research interests, I am committed to advancing knowledge in the field through teaching and scholarly work. Feel free to explore my website to learn more about my research projects, publications, and academic activities.
+I received my Ph.D. in Statistics in 2022 from the [Department of Statistics and Actuarial Science](https://saasweb.hku.hk/index.php) at the University of Hong Kong, supervised by [Dr. Aijun Zhang](https://statsoft.org/) and [Prof. Guosheng Yin](https://saasresearch.hku.hk/~gyin/). Before that, I earned my B.Sc. in Statistics from [Wuhan University](https://www.whu.edu.cn) in 2018 under the supervision of [Prof. Yuanshan Wu](https://wuyuanshan.github.io/).
 
-## Research Interests
-Biostatistics, Bayesian Statistics, Causal Inference, Computational Statistics, Epidemiology
+### Research Interests
 
-## Working Experiences
-* **Visiting Scholar**, Department of Statistics and Data Science, Tsinghua University (THU), *July 2026 - August 2026*
+* Biostatistics
+* Bayesian Statistics
+* Causal Inference
+* Computational Statistics
+* Epidemiology
+
+## Academic Experience
+
+* **Visiting Scholar**, Department of Statistics and Data Science, Tsinghua University (THU), *Jul 2026 - Aug 2026*
   - Advisor: [Dr. Huaqing Jin](https://jinhuaqing.github.io/)
 
-## Education Background
-* **Ph.D in Statistics**, University of Hong Kong (HKU), *September 2018 - December 2022*
-  - Supervisor: [Dr. Aijun Zhang](https://statsoft.org/) and [Prof. Guosheng Yin](https://saasresearch.hku.hk/~gyin/)
-* **B.Sc in Statistics**, Wuhan University (WHU), *September 2014 - June 2018*
+## Education
+
+* **Ph.D. in Statistics**, University of Hong Kong (HKU), *Sep 2018 - Dec 2022*
+  - Supervisors: [Dr. Aijun Zhang](https://statsoft.org/) and [Prof. Guosheng Yin](https://saasresearch.hku.hk/~gyin/)
+* **B.Sc. in Statistics**, Wuhan University (WHU), *Sep 2014 - Jun 2018*
   - Supervisor: [Prof. Yuanshan Wu](https://wuyuanshan.github.io/)
 
 {% include_relative _includes/publications.md %}

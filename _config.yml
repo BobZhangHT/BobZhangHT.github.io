@@ -1,19 +1,22 @@
 # Basic Information 
 title: Hengtao Zhang
+native_name: 张恒韬
 position: Lecturer
 affiliation: Guangdong Ocean University
+affiliation_department: School of Computer Science and Engineering
+affiliation_link: https://www.gdou.edu.cn/compsci/
 email: zhanght@gdou.edu.cn
 
 # Search Engine Optimization (SEO)
 # The following information is used to improve the website traffic from search engines, e.g., Google.
-keywords: minimal light
-description: The Minimal Light is a simple and elegant jekyll theme for academic personal homepage.
-canonical: https://minimal-light-theme.yliu.me/
+keywords: Hengtao Zhang, Statistics, Biostatistics, Bayesian Statistics, Causal Inference, Rerandomization, Computational Statistics, Epidemiology, Guangdong Ocean University
+description: Academic homepage of Hengtao Zhang, Lecturer at Guangdong Ocean University. Research in biostatistics, Bayesian statistics, causal inference, computational statistics, and epidemiology.
+canonical: https://bobzhanght.github.io/
 
 # Links 
 # If you don't need one of them, you may delete the corresponding line.
 google_scholar: https://scholar.google.com/citations?user=q4mUy7cAAAAJ&hl=zh-CN
-# cv_link: assets/files/curriculum_vitae.pdf
+cv_link: ./assets/files/curriculum_vitae.pdf
 github_link: https://github.com/BobZhangHT
 # linkedin: https://www.linkedin.com/
 # twitter: https://twitter.com/
@@ -55,3 +58,4 @@ exclude:
   - LICENSE
   - minimal-light.gemspec
   - html_source_file/
+  - scripts/
