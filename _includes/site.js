@@ -73,7 +73,7 @@
     topButton.addEventListener('click', function () { window.scrollTo(0, 0); });
   }
 
-  const nav = document.querySelector('.sidebar-nav');
+  const nav = document.querySelector('.site-nav');
   const sections = [];
   if (nav) {
     nav.querySelectorAll('a').forEach(function (link) {

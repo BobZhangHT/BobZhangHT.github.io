@@ -26,69 +26,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;600&family=Newsreader:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
 </head>
 <body>
-  <div class="wrapper">
-    <header class="site-sidebar">
-      <div class="profile">
-        {% if site.avatar %}
-        <div class="avatar-wrap"><img src="{{ site.avatar | escape }}" alt="{{ site.title | escape }}" width="156" height="156"></div>
-        {% endif %}
-        <h1 class="profile-name">{{ site.title | escape }}</h1>
-        {% if site.native_name %}
-        <p class="profile-native" lang="zh">{{ site.native_name | escape }}</p>
-        {% endif %}
-        {% if site.position %}
-        <p class="profile-position">{{ site.position | escape }}</p>
-        {% endif %}
-        <p class="profile-affiliation">
-          {% if site.affiliation_department %}{{ site.affiliation_department | escape }}<br>{% endif %}
-          {% if site.affiliation_link %}<a href="{{ site.affiliation_link | escape }}" target="_blank" rel="noopener">{{ site.affiliation | escape }}</a>{% else %}{{ site.affiliation | escape }}{% endif %}
-        </p>
-        {% if site.email %}
-        <div class="profile-email-row">
-          <a class="profile-email" href="mailto:{{ site.email | escape }}">{{ site.email | escape }}</a>
-          <button hidden type="button" class="copy-email-btn" data-email="{{ site.email | escape }}" title="Copy email" aria-label="Copy email address">
-            <svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
-            <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
-          </button>
-          <span class="copy-toast" role="status"></span>
-        </div>
-        {% endif %}
-        <div class="social-icons">
-          {% if site.google_scholar %}
-          <a href="{{ site.google_scholar | escape }}" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar">
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 8 12 3l11 5-11 5zM5 12v5q7 6 14 0v-5l-7 3zM21 11h1.5v7H21z"/></svg>
-          </a>
-          {% endif %}
-          {% if site.github_link %}
-          <a href="{{ site.github_link | escape }}" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.57-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.3 1.19-3.11-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.19 1.19a11 11 0 0 1 5.8 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.07.74.81 1.19 1.84 1.19 3.11 0 4.45-2.71 5.43-5.3 5.72.42.36.79 1.07.79 2.15v3.2c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
-          </a>
-          {% endif %}
-          {% if site.linkedin %}
-          <a href="{{ site.linkedin | escape }}" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="4" cy="4" r="2.2"/><path d="M2 8h4v14H2zm7 0h4v2c2-4 9-4 9 3v9h-4v-8c0-4-5-4-5 0v8H9z"/></svg>
-          </a>
-          {% endif %}
-          {% if site.twitter %}
-          <a href="{{ site.twitter | escape }}" target="_blank" rel="noopener" title="X / Twitter" aria-label="X / Twitter">
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2 2h6l5.2 7L19 2h2.5l-7.1 8.6L23 22h-6l-5.8-7.8L4.7 22H2l8-9.4zm3.6 1.8 12.3 16.4h1.5L7.1 3.8z"/></svg>
-          </a>
-          {% endif %}
-          <button hidden type="button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle color theme">
-            <svg class="moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg>
-            <svg class="sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
-          </button>
-        </div>
-        {% if site.cv_link %}
-        <div class="profile-cv cv-cta">
-          <a class="cv-btn" href="{{ site.cv_link | escape }}{% unless site.cv_link contains '?' %}?v={{ asset_v }}{% endunless %}" target="_blank" rel="noopener">
-            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
-            <span>Curriculum Vitae (PDF)</span>
-          </a>
-        </div>
-        {% endif %}
-      </div>
-      <nav class="sidebar-nav" aria-label="Page sections">
+  <header class="site-topbar">
+    <div class="topbar-inner">
+      <nav class="site-nav" aria-label="Page sections">
         <a href="#about-me">About</a>
         <a href="#academic-experience">Experience</a>
         <a href="#education">Education</a>
@@ -99,7 +39,69 @@
         <a href="#presentations">Presentations</a>
         <a href="#academic-services">Services</a>
       </nav>
-    </header>
+      <button hidden type="button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle color theme">
+        <svg class="moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg>
+        <svg class="sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="wrapper">
+    <aside class="site-sidebar">
+      <div class="profile">
+        {% if site.avatar %}
+        <div class="avatar-wrap"><img src="{{ site.avatar | escape }}" alt="{{ site.title | escape }}" width="138" height="138"></div>
+        {% endif %}
+        <h1 class="profile-name">{{ site.title | escape }}</h1>
+        {% if site.native_name %}
+        <p class="profile-native" lang="zh">{{ site.native_name | escape }}</p>
+        {% endif %}
+        {% if site.position %}
+        <p class="profile-position">{{ site.position | escape }}</p>
+        {% endif %}
+        <p class="profile-affiliation">
+          {% if site.affiliation_department %}<span class="affiliation-dept">{{ site.affiliation_department | escape }}</span><br>{% endif %}
+          {% if site.affiliation_link %}<a href="{{ site.affiliation_link | escape }}" target="_blank" rel="noopener">{{ site.affiliation | escape }}</a>{% else %}{{ site.affiliation | escape }}{% endif %}
+        </p>
+        {% if site.email %}
+        <div class="profile-email-row">
+          <a class="profile-email" href="mailto:{{ site.email | escape }}">{{ site.email | escape }}</a>
+          <button hidden type="button" class="copy-email-btn" data-email="{{ site.email | escape }}" title="Copy email" aria-label="Copy email address">
+            <svg class="copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+            <svg class="check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+          </button>
+          <span class="copy-toast" role="status"></span>
+        </div>
+        {% endif %}
+        <div class="profile-actions">
+          {% if site.google_scholar %}
+          <a class="icon-pill" href="{{ site.google_scholar | escape }}" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 8 12 3l11 5-11 5zM5 12v5q7 6 14 0v-5l-7 3zM21 11h1.5v7H21z"/></svg>
+          </a>
+          {% endif %}
+          {% if site.github_link %}
+          <a class="icon-pill" href="{{ site.github_link | escape }}" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.57-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.3 1.19-3.11-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.19 1.19a11 11 0 0 1 5.8 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.07.74.81 1.19 1.84 1.19 3.11 0 4.45-2.71 5.43-5.3 5.72.42.36.79 1.07.79 2.15v3.2c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+          </a>
+          {% endif %}
+          {% if site.linkedin %}
+          <a class="icon-pill" href="{{ site.linkedin | escape }}" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="4" cy="4" r="2.2"/><path d="M2 8h4v14H2zm7 0h4v2c2-4 9-4 9 3v9h-4v-8c0-4-5-4-5 0v8H9z"/></svg>
+          </a>
+          {% endif %}
+          {% if site.twitter %}
+          <a class="icon-pill" href="{{ site.twitter | escape }}" target="_blank" rel="noopener" title="X / Twitter" aria-label="X / Twitter">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2 2h6l5.2 7L19 2h2.5l-7.1 8.6L23 22h-6l-5.8-7.8L4.7 22H2l8-9.4zm3.6 1.8 12.3 16.4h1.5L7.1 3.8z"/></svg>
+          </a>
+          {% endif %}
+          {% if site.cv_link %}
+          <a class="cv-btn" href="{{ site.cv_link | escape }}{% unless site.cv_link contains '?' %}?v={{ asset_v }}{% endunless %}" target="_blank" rel="noopener" title="Curriculum Vitae (PDF)">
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+            <span>CV (PDF)</span>
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </aside>
     <main class="site-main">
       {{ content }}
       {% if site.enable_footnote %}
