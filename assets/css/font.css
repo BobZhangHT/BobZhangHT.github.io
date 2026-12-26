@@ -1,12 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;600&family=Newsreader:wght@500;600;700&display=swap');
-
 :root {
-  --font-serif: 'Newsreader', 'Crimson Pro', Georgia, 'Songti SC', serif;
+  --font-serif: 'Newsreader', 'Crimson Pro', Georgia, 'Palatino Linotype', 'Songti SC', serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-  --font-mono: 'JetBrains Mono', 'Ubuntu Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: 'JetBrains Mono', 'Ubuntu Mono', Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-heading: var(--font-serif);
 }
 
-body { font: 15.5px/1.68 var(--font-sans); }
+body { font-family: var(--font-sans); font-size: 15.5px; line-height: 1.68; }
 h1, h2, h3, .profile-name { font-family: var(--font-heading); }
 code, pre, kbd, samp { font-family: var(--font-mono); }

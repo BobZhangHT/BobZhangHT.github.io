@@ -51,7 +51,7 @@ $auto-dark-mode: true !default;
 html[data-theme="dark"] { @include dark-palette; }
 @if $auto-dark-mode {
   @media (prefers-color-scheme: dark) {
-    html:not([data-theme="light"]) { @include dark-palette; }
+    html[data-auto-dark="true"]:not([data-theme="light"]) { @include dark-palette; }
   }
 }
 
