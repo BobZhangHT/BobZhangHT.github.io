@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="{{ site.lang | default: 'en-US' | escape }}" data-auto-dark="{{ site.auto_dark_mode }}">
 <head>
+  {% assign asset_v = site.time | date: '%s' %}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ site.title | escape }} | {{ site.affiliation | escape }}</title>
@@ -18,16 +19,16 @@
     } catch (error) {}
   </script>
   {% if site.font == "Sans Serif" %}
-  <link rel="stylesheet" href="./assets/css/font_sans_serif.css">
+  <link rel="stylesheet" href="./assets/css/font_sans_serif.css?v={{ asset_v }}">
   {% else %}
-  <link rel="stylesheet" href="./assets/css/font.css">
+  <link rel="stylesheet" href="./assets/css/font.css?v={{ asset_v }}">
   {% endif %}
   {% if site.auto_dark_mode %}
-  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/style.css?v={{ asset_v }}">
   {% else %}
-  <link rel="stylesheet" href="./assets/css/style-no-dark-mode.css">
+  <link rel="stylesheet" href="./assets/css/style-no-dark-mode.css?v={{ asset_v }}">
   {% endif %}
-  <script defer src="./assets/js/site.js"></script>
+  <script defer src="./assets/js/site.js?v={{ asset_v }}"></script>
 </head>
 <body>
   <div class="wrapper">
@@ -85,7 +86,7 @@
         </div>
         {% if site.cv_link %}
         <div class="profile-cv cv-cta">
-          <a class="cv-btn" href="{{ site.cv_link | escape }}" target="_blank" rel="noopener">
+          <a class="cv-btn" href="{{ site.cv_link | escape }}{% unless site.cv_link contains '?' %}?v={{ asset_v }}{% endunless %}" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
             <span>Curriculum Vitae (PDF)</span>
           </a>
