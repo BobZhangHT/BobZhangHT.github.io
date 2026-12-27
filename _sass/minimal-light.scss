@@ -124,6 +124,34 @@ button svg {
     &[aria-current] { color: var(--accent); background: var(--surface-subtle); font-weight: 600; }
   }
 }
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  flex-shrink: 0;
+}
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.1rem;
+  padding: 0 .68rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: .8rem;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: .02em;
+  transition: color .15s ease, border-color .15s ease, background-color .15s ease, transform .15s ease;
+  &:hover, &:focus-visible {
+    color: var(--accent);
+    border-color: var(--border-strong);
+    background: var(--surface-subtle);
+    transform: translateY(-1px);
+  }
+}
 #theme-toggle {
   flex-shrink: 0;
   width: 2.1rem;
@@ -183,6 +211,10 @@ button svg {
   font-size: .92rem;
   letter-spacing: .16em;
   color: var(--text-muted);
+}
+html[lang^="zh"] .profile-native {
+  letter-spacing: .02em;
+  font-size: .9rem;
 }
 .profile-position {
   margin: .9rem 0 .22rem;

@@ -1,16 +1,50 @@
+{% assign page_lang = page.lang | default: site.lang | default: 'en-US' %}
+{% assign is_zh = false %}
+{% if page_lang == 'zh-CN' or page_lang == 'zh' %}
+  {% assign is_zh = true %}
+{% endif %}
+{% assign canonical_end = site.canonical | slice: -1, 1 %}
+{% capture zh_url %}{{ site.canonical }}{% unless canonical_end == '/' %}/{% endunless %}zh/{% endcapture %}
+{% if is_zh %}
+  {% assign profile_name = site.title_zh | default: site.native_name | default: site.title %}
+  {% assign position = site.position_zh | default: site.position %}
+  {% assign department = site.affiliation_department_zh | default: site.affiliation_department %}
+  {% assign affiliation = site.affiliation_zh | default: site.affiliation %}
+  {% assign description = site.description_zh | default: site.description %}
+  {% assign canonical = zh_url %}
+  {% assign theme_label = '切换明暗主题' %}
+{% else %}
+  {% assign profile_name = site.title %}
+  {% assign position = site.position %}
+  {% assign department = site.affiliation_department %}
+  {% assign affiliation = site.affiliation %}
+  {% assign description = site.description %}
+  {% assign canonical = site.canonical %}
+  {% assign theme_label = 'Toggle color theme' %}
+{% endif %}
 <!doctype html>
-<html lang="{{ site.lang | default: 'en-US' | escape }}" data-auto-dark="{{ site.auto_dark_mode }}" data-font="{{ site.font | default: 'Serif' | escape }}">
+<html lang="{{ page_lang | escape }}" data-auto-dark="{{ site.auto_dark_mode }}" data-font="{{ site.font | default: 'Serif' | escape }}">
 <head>
   {% assign asset_v = site.time | date: '%s' %}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ site.title | escape }} | {{ site.affiliation | escape }}</title>
-  <meta name="description" content="{{ site.description | escape }}">
+  <title>{{ profile_name | escape }} | {{ affiliation | escape }}</title>
+  <meta name="description" content="{{ description | escape }}">
   <meta name="keywords" content="{{ site.keywords | escape }}">
-  <link rel="canonical" href="{{ site.canonical | escape }}">
-  <link rel="icon" href="{{ site.favicon | escape }}">
+  <link rel="canonical" href="{{ canonical | escape }}">
+  <link rel="alternate" hreflang="en" href="{{ site.canonical | escape }}">
+  <link rel="alternate" hreflang="zh-CN" href="{{ zh_url | escape }}">
+  {% assign favicon_url = site.favicon %}
+  {% unless site.favicon contains "://" %}
+    {% assign favicon_url = site.favicon | remove_first: './' | relative_url %}
+  {% endunless %}
+  <link rel="icon" href="{{ favicon_url | escape }}">
   {% if site.auto_dark_mode %}
-  <link rel="icon" media="(prefers-color-scheme: dark)" href="{{ site.favicon_dark | escape }}">
+  {% assign favicon_dark_url = site.favicon_dark %}
+  {% unless site.favicon_dark contains "://" %}
+    {% assign favicon_dark_url = site.favicon_dark | remove_first: './' | relative_url %}
+  {% endunless %}
+  <link rel="icon" media="(prefers-color-scheme: dark)" href="{{ favicon_dark_url | escape }}">
   {% endif %}
   <script>
     try {
@@ -28,44 +62,57 @@
 <body>
   <header class="site-topbar">
     <div class="topbar-inner">
-      <nav class="site-nav" aria-label="Page sections">
-        <a href="#about-me">About</a>
-        <a href="#academic-experience">Experience</a>
-        <a href="#education">Education</a>
-        <a href="#publications">Publications</a>
-        <a href="#working-papers">Working Papers</a>
-        <a href="#teaching">Teaching</a>
-        <a href="#selected-awards">Awards</a>
-        <a href="#presentations">Presentations</a>
-        <a href="#academic-services">Services</a>
+      <nav class="site-nav" aria-label="{% if is_zh %}页面导航{% else %}Page sections{% endif %}">
+        <a href="#about-me">{% if is_zh %}简介{% else %}About{% endif %}</a>
+        <a href="#academic-experience">{% if is_zh %}经历{% else %}Experience{% endif %}</a>
+        <a href="#education">{% if is_zh %}教育{% else %}Education{% endif %}</a>
+        <a href="#publications">{% if is_zh %}论文{% else %}Publications{% endif %}</a>
+        <a href="#working-papers">{% if is_zh %}工作论文{% else %}Working Papers{% endif %}</a>
+        <a href="#teaching">{% if is_zh %}教学{% else %}Teaching{% endif %}</a>
+        <a href="#selected-awards">{% if is_zh %}获奖{% else %}Awards{% endif %}</a>
+        <a href="#presentations">{% if is_zh %}报告{% else %}Presentations{% endif %}</a>
+        <a href="#academic-services">{% if is_zh %}服务{% else %}Services{% endif %}</a>
       </nav>
-      <button hidden type="button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle color theme">
-        <svg class="moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg>
-        <svg class="sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
-      </button>
+      <div class="topbar-controls">
+        {% if is_zh %}
+        <a class="lang-toggle" href="{{ '/' | relative_url }}" hreflang="en-US" lang="en" title="Switch to English homepage" aria-label="Switch to English homepage">EN</a>
+        {% else %}
+        <a class="lang-toggle" href="{{ '/zh/' | relative_url }}" hreflang="zh-CN" lang="zh-CN" title="切换到中文主页" aria-label="切换到中文主页">中文</a>
+        {% endif %}
+        <button hidden type="button" id="theme-toggle" aria-label="{{ theme_label }}" title="{{ theme_label }}">
+          <svg class="moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg>
+          <svg class="sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+        </button>
+      </div>
     </div>
   </header>
   <div class="wrapper">
     <aside class="site-sidebar">
       <div class="profile">
         {% if site.avatar %}
-        <div class="avatar-wrap"><img src="{{ site.avatar | escape }}" alt="{{ site.title | escape }}" width="138" height="138"></div>
+        {% assign avatar_url = site.avatar %}
+        {% unless site.avatar contains "://" %}
+          {% assign avatar_url = site.avatar | remove_first: './' | relative_url %}
+        {% endunless %}
+        <div class="avatar-wrap"><img src="{{ avatar_url | escape }}" alt="{{ profile_name | escape }}" width="138" height="138"></div>
         {% endif %}
-        <h1 class="profile-name">{{ site.title | escape }}</h1>
-        {% if site.native_name %}
+        <h1 class="profile-name">{{ profile_name | escape }}</h1>
+        {% if is_zh %}
+        <p class="profile-native" lang="en">{{ site.title | escape }}</p>
+        {% elsif site.native_name %}
         <p class="profile-native" lang="zh">{{ site.native_name | escape }}</p>
         {% endif %}
-        {% if site.position %}
-        <p class="profile-position">{{ site.position | escape }}</p>
+        {% if position %}
+        <p class="profile-position">{{ position | escape }}</p>
         {% endif %}
         <p class="profile-affiliation">
-          {% if site.affiliation_department %}<span class="affiliation-dept">{{ site.affiliation_department | escape }}</span><br>{% endif %}
-          {% if site.affiliation_link %}<a href="{{ site.affiliation_link | escape }}" target="_blank" rel="noopener">{{ site.affiliation | escape }}</a>{% else %}{{ site.affiliation | escape }}{% endif %}
+          {% if department %}<span class="affiliation-dept">{{ department | escape }}</span><br>{% endif %}
+          {% if site.affiliation_link %}<a href="{{ site.affiliation_link | escape }}" target="_blank" rel="noopener">{{ affiliation | escape }}</a>{% else %}{{ affiliation | escape }}{% endif %}
         </p>
         {% if site.email %}
         <div class="profile-email-row">
           <a class="profile-email" href="mailto:{{ site.email | escape }}">{{ site.email | escape }}</a>
-          <button hidden type="button" class="copy-email-btn" data-email="{{ site.email | escape }}" title="Copy email" aria-label="Copy email address">
+          <button hidden type="button" class="copy-email-btn" data-email="{{ site.email | escape }}" title="{% if is_zh %}复制邮箱{% else %}Copy email{% endif %}" aria-label="{% if is_zh %}复制邮箱地址{% else %}Copy email address{% endif %}">
             <svg class="copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
             <svg class="check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
           </button>
@@ -94,9 +141,13 @@
           </a>
           {% endif %}
           {% if site.cv_link %}
-          <a class="cv-btn" href="{{ site.cv_link | escape }}{% unless site.cv_link contains '?' %}?v={{ asset_v }}{% endunless %}" target="_blank" rel="noopener" title="Curriculum Vitae (PDF)">
+          {% assign cv_link_url = site.cv_link %}
+          {% unless site.cv_link contains "://" %}
+            {% assign cv_link_url = site.cv_link | remove_first: './' | relative_url %}
+          {% endunless %}
+          <a class="cv-btn" href="{{ cv_link_url | escape }}{% unless site.cv_link contains '?' %}?v={{ asset_v }}{% endunless %}" target="_blank" rel="noopener" title="{% if is_zh %}查看个人简历 (PDF){% else %}Curriculum Vitae (PDF){% endif %}">
             <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
-            <span>CV (PDF)</span>
+            <span>{% if is_zh %}简历 (PDF){% else %}CV (PDF){% endif %}</span>
           </a>
           {% endif %}
         </div>
@@ -109,7 +160,7 @@
       {% endif %}
     </main>
   </div>
-  <button hidden type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+  <button hidden type="button" class="back-to-top" id="back-to-top" aria-label="{% if is_zh %}返回顶部{% else %}Back to top{% endif %}">
     <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
   </button>
   <script>

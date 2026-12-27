@@ -2,6 +2,7 @@
   'use strict';
 
   const root = document.documentElement;
+  const isZh = (root.lang || '').toLowerCase().startsWith('zh');
   const toggle = document.getElementById('theme-toggle');
   if (toggle) {
     const system = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
@@ -31,18 +32,22 @@
   if (copy) {
     const toast = document.querySelector('.copy-toast');
     const email = copy.dataset.email;
+    const originalLabel = copy.getAttribute('aria-label');
+    const originalTitle = copy.title;
+    const copied = isZh ? '已复制' : 'Copied';
+    const failed = isZh ? '复制失败' : 'Copy failed';
     let timer;
 
     function feedback(success) {
       clearTimeout(timer);
-      const message = success ? 'Copied' : 'Copy failed';
+      const message = success ? copied : failed;
       copy.classList.toggle('copied', success);
       copy.setAttribute('aria-label', message);
       copy.title = toast.textContent = message;
       timer = setTimeout(function () {
         copy.classList.remove('copied');
-        copy.setAttribute('aria-label', 'Copy email address');
-        copy.title = 'Copy email';
+        copy.setAttribute('aria-label', originalLabel);
+        copy.title = originalTitle;
         toast.textContent = '';
       }, 1800);
     }
@@ -85,7 +90,13 @@
     });
   }
 
-  if (!topButton && !sections.length) return;
+  const language = document.querySelector('.lang-toggle');
+  if (language && nav) {
+    language.addEventListener('click', function () {
+      const current = nav.querySelector('a[aria-current="location"]');
+      language.hash = current && window.scrollY > 120 ? current.hash : '';
+    });
+  }
 
   let active;
   let pending = false;
@@ -121,18 +132,31 @@
     sections.forEach(function (section) { observer.observe(section.target); });
   }
   // Also handle fast jumps, the page boundary and browsers without observers.
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
-  window.addEventListener('load', schedule);
-  refresh();
-}());
+  if (topButton || sections.length) {
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('load', schedule);
+    refresh();
+  }
 
-// Enhance the lists rendered by kramdown independently of the sidebar.
-(function () {
-  'use strict';
-
+  // Enhance the lists rendered by kramdown independently of the sidebar.
   const main = document.querySelector('main.site-main');
   if (!main) return;
+
+  if (isZh) {
+    function translateHeading(selector, title) {
+      const heading = main.querySelector(selector);
+      if (!heading) return;
+      const text = Array.from(heading.childNodes).find(node => node.nodeType === Node.TEXT_NODE && node.data.trim());
+      if (text) text.data = title;
+    }
+    translateHeading('#publications', '发表论文');
+    translateHeading('#working-papers', '工作论文');
+    const note = main.querySelector('#publications + p');
+    if (note && note.textContent.trim().startsWith('Note:')) {
+      note.innerHTML = '注：<strong>*</strong> 表示通讯作者，<strong>#</strong> 表示作者贡献相同。';
+    }
+  }
 
   const papers = main.querySelector('#working-papers + ol');
   function addCount(id, list) {
@@ -166,10 +190,11 @@
 
   main.querySelectorAll('#presentations + ul ul li strong').forEach(function (label) {
     const text = label.textContent.trim();
-    if (text !== 'Invited Talk' && text !== 'Contributed Talk') return;
-    label.classList.add('talk-badge', text === 'Invited Talk' ? 'talk-badge--invited' : 'talk-badge--contributed');
+    const invited = text === 'Invited Talk' || text === '特邀报告';
+    if (!invited && text !== 'Contributed Talk' && text !== '分组报告') return;
+    label.classList.add('talk-badge', invited ? 'talk-badge--invited' : 'talk-badge--contributed');
     const next = label.nextSibling;
-    if (next && next.nodeType === Node.TEXT_NODE) next.data = next.data.replace(/^, /, ' ');
+    if (next && next.nodeType === Node.TEXT_NODE) next.data = next.data.replace(/^[,，]\s*/, ' ');
   });
 
   main.querySelectorAll('a[href^="http"]').forEach(function (link) {

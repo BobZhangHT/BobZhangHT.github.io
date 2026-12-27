@@ -1,9 +1,13 @@
 # Basic Information 
 title: Hengtao Zhang
+title_zh: 张恒韬
 native_name: 张恒韬
 position: Lecturer
+position_zh: 讲师
 affiliation: Guangdong Ocean University
+affiliation_zh: 广东海洋大学
 affiliation_department: School of Computer Science and Engineering
+affiliation_department_zh: 计算机科学与工程学院
 affiliation_link: https://www.gdou.edu.cn/compsci/
 email: zhanght@gdou.edu.cn
 
@@ -11,6 +15,7 @@ email: zhanght@gdou.edu.cn
 # The following information is used to improve the website traffic from search engines, e.g., Google.
 keywords: Hengtao Zhang, Statistics, Biostatistics, Bayesian Statistics, Causal Inference, Rerandomization, Computational Statistics, Epidemiology, Guangdong Ocean University
 description: Academic homepage of Hengtao Zhang, Lecturer at Guangdong Ocean University. Research in biostatistics, Bayesian statistics, causal inference, computational statistics, and epidemiology.
+description_zh: 张恒韬（广东海洋大学计算机科学与工程学院讲师）个人学术主页，研究方向为生物统计学、贝叶斯统计、因果推断、计算统计与流行病学。
 canonical: https://bobzhanght.github.io/
 
 # Links 
